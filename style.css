@@ -1,0 +1,383 @@
+
+/* =================================
+   BIRTHDAY SURPRISE - FINAL DESIGN
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    position: relative;
+    isolation: isolate;
+    overflow-x: hidden;
+    text-align: center;
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #080719;
+
+    background-image:
+        linear-gradient(
+            rgba(5, 5, 20, 0.48),
+            rgba(5, 5, 20, 0.65)
+        ),
+        url("images/background-photo.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    animation: backgroundZoom 18s ease-in-out infinite alternate;
+}
+
+/* BACKGROUND ANIMATION */
+
+@keyframes backgroundZoom {
+    from {
+        background-size: 100% 100%;
+    }
+
+    to {
+        background-size: 115% 115%;
+    }
+}
+
+/* STARRY EFFECT */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(2px 2px at 20% 30%, white 99%, transparent),
+        radial-gradient(2px 2px at 80% 20%, #a9caff 99%, transparent),
+        radial-gradient(1px 1px at 40% 70%, white 99%, transparent),
+        radial-gradient(2px 2px at 70% 80%, white 99%, transparent),
+        radial-gradient(1px 1px at 10% 90%, white 99%, transparent);
+
+    background-size: 250px 250px;
+    animation: twinkle 4s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.3; }
+    to { opacity: 0.85; }
+}
+
+/* MAIN CONTENT */
+
+.container {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    max-width: 850px;
+    margin: auto;
+    padding: 35px 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* BIRTHDAY HEADING */
+
+h1 {
+    font-size: clamp(32px, 7vw, 58px);
+    color: white;
+
+    text-shadow:
+        0 0 10px #ff70c5,
+        0 0 25px #ff70c5,
+        0 0 45px #9b4dff;
+
+    animation: headingGlow 2s infinite alternate;
+}
+
+@keyframes headingGlow {
+    from {
+        text-shadow: 0 0 10px #ff70c5;
+    }
+
+    to {
+        text-shadow:
+            0 0 25px #ff70c5,
+            0 0 45px #9b4dff;
+    }
+}
+
+.subtitle {
+    margin-top: 12px;
+    color: #e0d8f5;
+    font-size: 16px;
+    letter-spacing: 2px;
+}
+
+/* CENTRE PARTICLE PORTRAIT */
+
+.portrait-container {
+    position: relative;
+
+    width: min(82vw, 370px);
+    height: min(82vw, 370px);
+
+    margin: 28px auto;
+
+    overflow: hidden;
+    border-radius: 22px;
+
+    background: rgba(5, 5, 20, 0.55);
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+
+    box-shadow:
+        0 0 20px rgba(190, 100, 255, 0.4),
+        0 0 45px rgba(255, 105, 180, 0.2);
+
+    z-index: 1;
+    pointer-events: none;
+}
+
+#particleCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* BIRTHDAY MESSAGE */
+
+.message {
+    width: 100%;
+    max-width: 550px;
+
+    margin: 15px auto;
+    padding: 28px 22px;
+
+    border: 1px solid rgba(255, 153, 220, 0.5);
+    border-radius: 20px;
+
+    background: rgba(20, 18, 40, 0.65);
+    backdrop-filter: blur(12px);
+
+    box-shadow:
+        0 0 25px rgba(255, 105, 180, 0.2);
+
+    animation: messageFloat 4s ease-in-out infinite;
+}
+
+.message h2 {
+    color: #ff9bd8;
+    margin-bottom: 15px;
+    font-size: 25px;
+}
+
+.message p {
+    color: #ffffff;
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+.message h3 {
+    color: #ffe29a;
+    margin-top: 18px;
+    font-size: 22px;
+}
+
+@keyframes messageFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+/* SURPRISE BUTTON */
+
+button {
+    margin: 20px auto;
+    padding: 15px 30px;
+
+    border: none;
+    border-radius: 40px;
+
+    background: linear-gradient(
+        90deg,
+        #ff65b5,
+        #9b65ff
+    );
+
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 20px rgba(255, 105, 180, 0.5);
+
+    transition: transform 0.3s ease;
+}
+
+button:hover {
+    transform: scale(1.06);
+}
+
+button:disabled {
+    cursor: default;
+}
+
+/* FINAL MESSAGE */
+
+#finalMessage {
+    margin: 20px auto;
+    color: #ffd1e9;
+    font-size: 21px;
+
+    animation: headingGlow 2s infinite alternate;
+}
+
+.hidden {
+    display: none;
+}
+
+/* MOBILE PHONE OPTIMISATION */
+
+@media (max-width: 600px) {
+
+    body {
+        background-attachment: scroll;
+        animation: none;
+        background-size: cover;
+        background-position: center;
+    }
+
+    .container {
+        padding: 25px 12px;
+    }
+
+    h1 {
+        font-size: 36px;
+    }
+
+    .subtitle {
+        font-size: 13px;
+    }
+
+    .portrait-container {
+        width: min(82vw, 340px);
+        height: min(82vw, 340px);
+        margin: 22px auto;
+    }
+
+    .message {
+        width: 96%;
+        padding: 23px 16px;
+    }
+
+    .message h2 {
+        font-size: 22px;
+    }
+
+    .message p {
+        font-size: 15px;
+    }
+
+    button {
+        font-size: 16px;
+    }
+}
+/* INTERACTIVE BIRTHDAY QUESTION */
+
+#finalMessage {
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 25px 15px;
+    border-radius: 20px;
+    background: rgba(20, 15, 40, 0.85);
+    border: 1px solid #ff9bd8;
+    box-shadow: 0 0 25px rgba(255, 105, 180, 0.4);
+    position: relative;
+    z-index: 10;
+}
+
+#finalMessage h2 {
+    color: #ff9bd8;
+    margin: 15px 0;
+}
+
+#finalMessage p {
+    color: white;
+    line-height: 1.8;
+}
+
+.answer-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 25px 0;
+}
+
+.answer-buttons button {
+    transition: transform 0.3s ease;
+}
+
+#yesBtn {
+    background: linear-gradient(90deg, #ff4fa3, #a64dff);
+    transform-origin: center;
+}
+
+#noBtn {
+    background: #55516b;
+}
+
+#yesMessage {
+    color: #ff75c8;
+}
+
+#extraMessage {
+    font-size: 18px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* TYPEWRITER BIRTHDAY MESSAGE */
+
+.typed-message {
+    color: #ffffff;
+    font-size: 17px;
+    line-height: 1.9;
+    text-align: left;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin: 20px auto;
+    max-width: 520px;
+    min-height: 40px;
+}
+
+.typed-message::after {
+    content: "|";
+    color: #ff80c8;
+    animation: cursorBlink 0.7s infinite;
+}
+
+@keyframes cursorBlink {
+    50% {
+        opacity: 0;
+    }
+}
+
+.typed-message.finished::after {
+    display: none;
+}
